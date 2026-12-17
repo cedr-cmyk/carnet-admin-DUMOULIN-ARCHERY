@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet Dumoulin Archery ADMIN</title>
+<meta name="theme-color" content="#354F75">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#FFFFFF;color:#354F75;font:600 1rem system-ui,sans-serif">
+<div style="display:grid;justify-items:center;gap:12px"><img src="icon-192.png" alt="" width="96" height="96"><span id="msg">Chargement…</span></div>
+<script>
+// Carnet Dumoulin Archery ADMIN — Tous droits réservés – Dumoulin Consulting.
+// Appli d'administration, sur ordinateur, à sa propre adresse. Elle charge le code de la version de tous les jours
+// du carnet (toujours à jour avec lui), en mode administration, avec sa propre connexion.
+var HOME = new URL("./", location.href).href;
+var CARNET = new URL("/carnet-entraineur/", location.href).href;
+fetch(CARNET + "index.html", { cache: "no-cache" })
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function (h) {
+    h = h.replace(/<head>/i, '<head><base href="' + CARNET + '"><script>window.CARNET_ADMIN_APP = true; window.CARNET_ADMIN_HOME = "' + HOME + '";<\/script>')
+      .replace(/<title>[^<]*<\/title>/i, "<title>Carnet Dumoulin Archery ADMIN</title>")
+      .replace(/<meta name="theme-color" content="[^"]*">/i, '<meta name="theme-color" content="#354F75">')
+      .replace(/href="manifest\.webmanifest"/, 'href="' + HOME + 'manifest.webmanifest"')
+      .replace(/href="icon-192\.png"/g, 'href="' + HOME + 'icon-192.png"');
+    document.open(); document.write(h); document.close();
+  })
+  .catch(function () { document.getElementById("msg").textContent = "Impossible de charger l'appli : vérifie la connexion, puis recharge la page."; });
+</script>
+</body>
+</html>
